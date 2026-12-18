@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.kotlin.compose)
@@ -10,7 +9,9 @@ plugins {
 android {
     namespace = "com.drodobyte.lostpet"
     compileSdk {
-        version = release(libs.versions.sdk.compile.get().toInt())
+        version = release(libs.versions.sdk.compile.get().toInt()) {
+            minorApiLevel = libs.versions.sdk.compileMinor.get().toInt()
+        }
     }
 
     defaultConfig {
